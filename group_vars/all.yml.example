@@ -1,0 +1,9 @@
+domain_name: example.com
+
+db_name: wordpressdb
+db_user: wpuser
+db_password: ChangeMe123
+
+admin_email: admin@example.com
+
+sftp_password: ChangeMe123

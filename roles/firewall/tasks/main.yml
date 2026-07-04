@@ -1,0 +1,25 @@
+---
+- name: Install Firewalld
+  dnf:
+    name: firewalld
+    state: present
+
+- name: Enable Firewalld
+  service:
+    name: firewalld
+    state: started
+    enabled: yes
+
+- name: Allow HTTP
+  ansible.posix.firewalld:
+    service: http
+    permanent: true
+    state: enabled
+    immediate: yes
+
+- name: Allow HTTPS
+  ansible.posix.firewalld:
+    service: https
+    permanent: true
+    state: enabled
+    immediate: yes

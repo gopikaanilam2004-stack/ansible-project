@@ -1,0 +1,43 @@
+server {
+
+    listen 80;
+
+    server_name {{ domain_name }} www.{{ domain_name }};
+
+    root {{ web_root }}/public;
+
+    index index.php index.html index.htm;
+
+    autoindex off;
+
+    access_log /var/log/nginx/{{ domain_name }}.access.log;
+    error_log /var/log/nginx/{{ domain_name }}.error.log;
+
+    location / {
+        try_files $uri $uri/ /index.php?$args;
+    }
+
+    # Protect wp-config.php
+    location = /wp-config.php {
+        deny all;
+    }
+
+    # Block hidden files
+    location ~ /\. {
+        deny all;
+        access_log off;
+        log_not_found off;
+    }
+
+    location /phpmyadmin {
+        alias {{ web_root }}/public/phpmyadmin;
+        index index.php;
+    }
+
+    location ~ \.php$ {
+        include fastcgi_params;
+        fastcgi_pass unix:/run/php-fpm/www.sock;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        fastcgi_param DOCUMENT_ROOT $realpath_root;
+    }
+}

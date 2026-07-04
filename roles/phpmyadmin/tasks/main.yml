@@ -1,0 +1,21 @@
+---
+- name: Download phpMyAdmin
+  unarchive:
+    src: https://www.phpmyadmin.net/downloads/phpMyAdmin-latest-all-languages.tar.gz
+    dest: /tmp
+    remote_src: yes
+
+- name: Create phpMyAdmin directory
+  file:
+    path: "{{ web_root }}/phpmyadmin"
+    state: directory
+    owner: "{{ username }}"
+    group: "{{ username }}"
+    mode: "0755"
+
+- name: Copy phpMyAdmin files
+  shell: |
+    cp -r /tmp/phpMyAdmin-*/* {{ web_root }}/phpmyadmin/
+    chown -R {{ username }}:{{ username }} {{ web_root }}/phpmyadmin
+  args:
+    executable: /bin/bash

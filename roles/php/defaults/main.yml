@@ -1,0 +1,2 @@
+---
+php_socket: /run/php-fpm/www.sock

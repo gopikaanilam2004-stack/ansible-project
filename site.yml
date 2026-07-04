@@ -1,0 +1,15 @@
+---
+- name: Deploy Complete WordPress Website
+  hosts: webserver
+  become: true
+
+  roles:
+    - common
+    - swap
+    - firewall
+    - nginx
+    - php
+    - mariadb
+    - wordpress
+    - phpmyadmin
+    - ssl

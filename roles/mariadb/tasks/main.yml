@@ -1,0 +1,29 @@
+---
+- name: Install MariaDB
+  dnf:
+    name: mariadb105-server
+    state: present
+
+- name: Start and enable MariaDB
+  service:
+    name: mariadb
+    state: started
+    enabled: yes
+
+- name: Create WordPress database
+  shell: |
+    mysql -e "CREATE DATABASE IF NOT EXISTS {{ db_name }};"
+  args:
+    executable: /bin/bash
+
+- name: Create WordPress database user
+  shell: |
+    mysql -e "CREATE USER IF NOT EXISTS '{{ db_user }}'@'localhost' IDENTIFIED BY '{{ db_password }}';"
+  args:
+    executable: /bin/bash
+
+- name: Grant database privileges
+  shell: |
+    mysql -e "GRANT ALL PRIVILEGES ON {{ db_name }}.* TO '{{ db_user }}'@'localhost'; FLUSH PRIVILEGES;"
+  args:
+    executable: /bin/bash

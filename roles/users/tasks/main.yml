@@ -1,0 +1,17 @@
+---
+- name: Create Linux user
+  user:
+    name: "{{ username }}"
+    password: "{{ sftp_password | password_hash('sha512') }}"
+    shell: "{{ user_shell }}"
+    create_home: yes
+    state: present
+
+- name: Create website root directory
+  file:
+    path: "{{ web_root }}"
+    state: directory
+    owner: "{{ root }}"
+    group: "{{ root }}"
+    mode: "0755"
+    recurse: yes

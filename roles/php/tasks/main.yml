@@ -1,0 +1,21 @@
+---
+- name: Install PHP Packages
+  dnf:
+    name:
+      - php
+      - php-fpm
+      - php-cli
+      - php-common
+      - php-mysqlnd
+      - php-gd
+      - php-xml
+      - php-mbstring
+      - php-curl
+      - php-zip
+    state: present
+
+- name: Enable PHP-FPM
+  service:
+    name: php-fpm
+    state: started
+    enabled: yes
